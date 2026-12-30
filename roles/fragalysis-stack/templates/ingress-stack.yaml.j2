@@ -8,6 +8,9 @@ metadata:
     nginx.ingress.kubernetes.io/rewrite-target: /
     nginx.ingress.kubernetes.io/proxy-body-size: "0"
     nginx.ingress.kubernetes.io/enable-cors: "true"
+    # Any origin is allowed, so do not allow credentials (cookies).
+    # nginx sends "*", but Traefik returns the origin of the caller.
+    nginx.ingress.kubernetes.io/cors-allow-credentials: "false"
 {% if stack_cert_issuer %}
     cert-manager.io/cluster-issuer: "letsencrypt-nginx-{{ stack_cert_issuer|lower }}"
 {% endif %}
